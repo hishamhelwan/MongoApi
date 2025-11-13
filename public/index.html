@@ -1,42 +1,42 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نظام إدارة الطلاب والدورات</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Student & Course Management</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>🎓 نظام إدارة الطلاب والدورات</h1>
-  </header>
+  <div class="container">
+    <h1>Student & Course Management</h1>
 
-  <main>
-    <section id="courses">
-      <h2>📚 الدورات</h2>
-      <div class="form">
-        <input id="courseTitle" placeholder="اسم الدورة" />
-        <input id="courseCode" placeholder="رمز الدورة" />
-        <button onclick="addCourse()">➕ إضافة</button>
-      </div>
+    <!-- Courses Section -->
+    <section>
+      <h2>Courses</h2>
+      <input type="text" id="courseTitle" placeholder="Course Title">
+      <input type="text" id="courseCode" placeholder="Course Code">
+      <button onclick="addCourse()">Add Course</button>
       <ul id="coursesList"></ul>
     </section>
 
-    <section id="students">
-      <h2>👩‍🎓 الطلاب</h2>
-      <div class="form">
-        <input id="studentName" placeholder="اسم الطالب" />
-        <input id="studentEmail" placeholder="البريد الإلكتروني (اختياري)" />
-        <button onclick="addStudent()">➕ إضافة</button>
-      </div>
+    <!-- Students Section -->
+    <section>
+      <h2>Students</h2>
+      <input type="text" id="studentName" placeholder="Student Name">
+      <input type="email" id="studentEmail" placeholder="Student Email (optional)">
+      <button onclick="addStudent()">Add Student</button>
       <ul id="studentsList"></ul>
     </section>
-  </main>
+  </div>
 
-  <footer>
-    <button onclick="seedDemo()">🌱 تعبئة بيانات تجريبية</button>
-  </footer>
+  <!-- Register Panel -->
+  <div id="registerPanel" class="hidden card">
+    <h3 id="registerStudentName"></h3>
+    <input type="text" id="courseNameInput" placeholder="Enter course name">
+    <button id="registerCourseBtn">Register</button>
+    <button onclick="document.getElementById('registerPanel').classList.add('hidden')">Cancel</button>
+  </div>
 
-  <script src="script.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
